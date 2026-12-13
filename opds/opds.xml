@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:opds="http://opds-spec.org/2010/catalog"
+      xmlns:dc="http://purl.org/dc/terms/">
+  <id>https://raw.githubusercontent.com/xboltONE/nyaa-multisubs/main/opds/opds.xml</id>
+  <title>The Wandering Inn</title>
+  <updated>2026-12-13T21:33:00Z</updated>
+  <author>
+    <name>pirateaba</name>
+  </author>
+  <link rel="self" href="opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <entry>
+    <title>The Wandering Inn — Chapters in English</title>
+    <id>https://raw.githubusercontent.com/xboltONE/nyaa-multisubs/main/opds/the-wandering-inn.epub</id>
+    <author>
+      <name>pirateaba</name>
+    </author>
+    <dc:language>en</dc:language>
+    <updated>2026-12-13T21:33:00Z</updated>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="the-wandering-inn.epub" type="application/epub+zip"/>
+  </entry>
+</feed>
