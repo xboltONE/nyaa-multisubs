@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empresa do Diego</title>
+<style>
+  :root{
+    --bg:#071426; --bg2:#0b1e38; --card:#0e2547; --card2:#12305c;
+    --line:#2b5ea7; --line-soft:#1d4176; --txt:#eaf2ff; --mut:#93b4dd;
+    --ok:#35d99a; --warn:#ffc24d; --bad:#ff6b7a; --acc:#4da3ff; --vio:#9a7bff;
+    --r:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{max-width:100%; overflow-x:hidden}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--txt);
+    background:radial-gradient(120% 60% at 50% -10%, #16407c 0%, var(--bg2) 45%, var(--bg) 100%);
+    min-height:100vh; padding:14px 12px 40px; line-height:1.35;
+  }
+  .wrap{max-width:1080px; margin:0 auto}
+  header{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px}
+  h1{font-size:1.45rem; letter-spacing:.2px}
+  .live{display:inline-flex; align-items:center; gap:6px; font-size:.78rem; color:var(--mut)}
+  .live i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .spacer{flex:1}
+  button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:.82rem;cursor:pointer}
+  button:active{transform:scale(.97)}
+  .sub{color:var(--mut);font-size:.82rem;margin-bottom:14px}
+  .sub b{color:var(--warn)}
+  h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin:22px 0 10px}
+  .aviso{background:#3a2b07;border:1px solid var(--warn);color:#ffe1a1;border-radius:var(--r);
+    padding:12px 14px;font-size:.9rem;margin:14px 0}
+
+  /* ---------- Agora ---------- */
+  .agora{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line-soft);
+    border-radius:999px;padding:7px 13px 7px 9px;font-size:.86rem;max-width:100%}
+  .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 7px var(--ok);flex:none}
+  .chip b{white-space:nowrap}
+  .chip small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+  .chip.vazio{color:var(--mut)}
+  .chip.urgente{border-color:var(--bad);color:#ffd7db}
+  .chip.urgente .dot{background:var(--bad);box-shadow:0 0 7px var(--bad)}
+
+  /* ---------- Organograma ---------- */
+  .org{display:flex;flex-direction:column;align-items:center}
+  .no{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--r);padding:9px 11px;min-width:0}
+  .no .nome{font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:7px;min-width:0}
+  .no .nome .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .no .nome .st{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ok)}
+  .no.banco{opacity:.55} .no.banco .nome .st{background:var(--mut)}
+  .no .faz{color:var(--mut);font-size:.74rem;margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .no .tarefa{margin-top:7px;font-size:.76rem;border-top:1px dashed var(--line-soft);padding-top:6px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .no .tarefa.on{color:#b9f4dc} .no .tarefa.off{color:var(--mut)}
+  .no.trabalhando{border-color:var(--ok);border-left:5px solid var(--ok);box-shadow:0 4px 18px rgba(53,217,154,.22)}
+  .chefe{width:min(320px,100%);text-align:center}
+  .chefe .nome{justify-content:center;font-size:1.05rem}
+  .chefe .faz{-webkit-line-clamp:1}
+  .tronco{width:2px;height:22px;background:var(--line)}
+  .direcao{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;position:relative}
+  .direcao::before{content:"";position:absolute;top:-22px;left:25%;right:25%;height:22px;
+    border-top:2px solid var(--line);border-left:2px solid var(--line);border-right:2px solid var(--line);
+    border-radius:10px 10px 0 0}
+  .grupo{width:100%;margin-top:4px}
+  .grupo>h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);
+    display:flex;align-items:center;gap:10px;margin:16px 0 9px}
+  .grupo>h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
+  .grupo .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px}
+  @media(min-width:760px){.grupo .grade{grid-template-columns:repeat(4,1fr)} .direcao{max-width:640px}}
+
+  /* ---------- Cotas ---------- */
+  .cotas{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px}
+  .legenda{color:var(--mut);font-size:.74rem;margin:-4px 0 10px}
+  @media(min-width:760px){.cotas{grid-template-columns:repeat(4,1fr)}}
+  .cota{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:10px 12px;min-width:0}
+  .cota .topo{display:flex;justify-content:space-between;gap:8px;font-size:.84rem}
+  .cota .topo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cota .pct{font-weight:800}
+  .barra{height:9px;border-radius:99px;background:#0a1c36;margin:8px 0 6px;overflow:hidden}
+  .barra i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .6s}
+  .barra i.medio{background:var(--warn)} .barra i.alto{background:var(--bad)} .barra i.baixo{background:var(--ok)}
+  .cota small{color:var(--mut);font-size:.72rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- Projetos ---------- */
+  .projetos{display:grid;grid-template-columns:1fr;gap:9px}
+  @media(min-width:760px){.projetos{grid-template-columns:repeat(3,1fr)}}
+  .proj{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--r);padding:12px 14px;min-width:0}
+  .proj .topo{display:flex;align-items:center;gap:8px}
+  .proj .nome{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pill{font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 9px;flex:none}
+  .pill.ativo{background:rgba(53,217,154,.16);color:var(--ok)}
+  .pill.espera{background:rgba(147,180,221,.14);color:var(--mut)}
+  .proj .meta{color:var(--mut);font-size:.78rem;margin-top:5px;display:flex;gap:12px;flex-wrap:wrap}
+  .proj .meta .n{font-weight:800;color:var(--txt)}
+
+  /* ---------- Últimas ações ---------- */
+  .acoes{display:flex;flex-direction:column;gap:0}
+  .acao{display:flex;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line-soft);min-width:0}
+  .acao:last-child{border-bottom:none}
+  .acao .quem{font-weight:700;font-size:.86rem;flex:none;width:clamp(64px,22vw,92px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acao .oque{flex:1;min-width:0;color:#cfe2fb;font-size:.86rem;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .acao .quando{color:var(--mut);font-size:.74rem;flex:none;padding-top:2px}
+  footer{color:var(--mut);font-size:.74rem;margin-top:26px;text-align:center}
+  .erro{color:#ffd7db}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🏢 Empresa do Diego</h1>
+    <span class="live"><i></i><span id="estado-live">a carregar…</span></span>
+    <span class="spacer"></span>
+    <button id="atualizar" type="button">↻ Atualizar</button>
+  </header>
+  <p class="sub" id="resumo"></p>
+  <div id="aviso"></div>
+
+  <h2>⚡ Agora</h2>
+  <div class="agora" id="agora"></div>
+
+  <h2>🌳 Organograma vivo</h2>
+  <div class="org" id="org"></div>
+
+  <h2>📊 Cotas</h2>
+  <p class="legenda">barra = usado do total · <span style="color:var(--ok)">verde &lt;60%</span> · <span style="color:var(--warn)">amarelo 60–85%</span> · <span style="color:var(--bad)">vermelho &gt;85%</span> · mais gastas primeiro</p>
+  <div class="cotas" id="cotas"></div>
+
+  <h2>🎯 Projetos</h2>
+  <div class="projetos" id="projetos"></div>
+
+  <h2>🕘 Últimas ações</h2>
+  <div class="acoes" id="acoes"></div>
+
+  <footer>Espaço só de visualização · dados vivos do Supabase (empresa-diego) · atualiza sozinho a cada minuto</footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   Espaço da Empresa — só visualização.
+   A informação vive no Supabase; este espaço apenas lê vistas
+   seguras (ver montar.sql): sem notas de funcionários, sem
+   conteúdo da fila, sem segredos. Nunca expor service_role.
+   Amigo, na montagem: correr montar.sql e preencher a chave
+   de leitura (anon) abaixo.
+   Pré-visualização sem base: abrir com ?demo=1 (dados fictícios).
+   ============================================================ */
+const SUPABASE_URL = "https://octpzhxlfusxolwuviwq.supabase.co";
+const SUPABASE_READ_KEY = "PREENCHER_NA_MONTAGEM";
+const DEMO = new URLSearchParams(location.search).has("demo");
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+/* Quem responde a quem: a hierarquia é desenho; os dados (estado,
+   função, tarefa atual) vêm sempre da base. */
+const ALIASES = { "vm-amazon": "vm amazon amigo-vm", "vm": "vm amazon amigo-vm" };
+const GRUPOS = [
+  { tipo: "conselho",      titulo: "🧠 Conselho — pensar" },
+  { tipo: "processamento", titulo: "⚙️ Processamento — fazer" },
+  { tipo: "servico",       titulo: "🛎️ Serviços" },
+];
+
+function haQuanto(iso) {
+  if (!iso) return "";
+  const min = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+  if (min < 1) return "agora";
+  if (min < 60) return `há ${min} min`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `há ${h} h`;
+  return `há ${Math.floor(h / 24)} d`;
+}
+function quandoReset(q) {
+  if (q.reset_cycle === "never" || !q.reset_at) return "reserva · não renova";
+  const d = new Date(q.reset_at);
+  const rotulo = { daily: "renova", weekly: "renova", monthly: "renova" }[q.reset_cycle] || "renova";
+  return `${rotulo} ${d.toLocaleDateString("pt-PT", { day: "numeric", month: "short" })} ${d.toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}`;
+}
+const fmt = n => {
+  const v = Number(n);
+  return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");
+};
+
+async function ler(vista, query) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${vista}?${query}`, {
+    headers: { apikey: SUPABASE_READ_KEY, Authorization: `Bearer ${SUPABASE_READ_KEY}` }
+  });
+  if (!r.ok) throw new Error(`${vista}: ${r.status}`);
+  return r.json();
+}
+
+function tarefaAtualDe(funcionario, tarefas) {
+  const nome = norm(funcionario.nome);
+  return tarefas.find(t => t.estado === "em_curso" &&
+    [t.cadeado_por, t.dono].some(x => x && (norm(x) === nome || ALIASES[norm(x)] === nome)));
+}
+
+function caixaFuncionario(f, tarefas, fila) {
+  const t = tarefaAtualDe(f, tarefas);
+  const porLer = fila.filter(m => !m.processado_em && norm(m.para) === norm(f.nome)).length;
+  const tarefa = t
+    ? `<div class="tarefa on" title="${esc(t.titulo)}">▶ ${esc(t.titulo)}</div>`
+    : f.estado === "banco"
+      ? `<div class="tarefa off">💤 no banco${porLer ? ` · 📬 ${porLer}` : ""}</div>`
+      : `<div class="tarefa off">— livre${porLer ? ` · 📬 ${porLer} por ler` : ""}</div>`;
+  return `<div class="no ${f.estado === "banco" ? "banco" : ""} ${t ? "trabalhando" : ""}">
+    <div class="nome" title="${esc(f.nome)}"><span class="st"></span><span class="txt">${esc(f.nome)}</span></div>
+    <div class="faz">${esc(f.funcao_curta || f.funcao || "")}</div>${tarefa}</div>`;
+}
+
+function desenhar(d) {
+  const { funcionarios, projetos, tarefas, quotas, registos, fila } = d;
+  const porNome = n => funcionarios.find(f => norm(f.nome) === norm(n));
+  const emCurso = tarefas.filter(t => t.estado === "em_curso");
+  const urgentes = fila.filter(m => !m.processado_em && m.urgente).length;
+  const porLer = fila.filter(m => !m.processado_em).length;
+
+  $("resumo").innerHTML =
+    `${funcionarios.filter(f => f.estado === "ativo").length} ativos · ` +
+    `${emCurso.length} ${emCurso.length === 1 ? "tarefa" : "tarefas"} em curso · ` +
+    `${projetos.filter(p => p.estado === "ativo").length} projetos ativos` +
+    (urgentes ? ` · <b>${urgentes} urgente${urgentes > 1 ? "s" : ""} na caixa</b>` : "");
+
+  /* Agora */
+  const chips = emCurso.map(t =>
+    `<span class="chip"><span class="dot"></span><b>${esc(t.cadeado_por || t.dono || "?")}</b><small>${esc(t.titulo)}</small></span>`);
+  if (!chips.length) chips.push(`<span class="chip vazio">ninguém com tarefa em curso</span>`);
+  if (porLer) chips.push(`<span class="chip ${urgentes ? "urgente" : ""}"><span class="dot"></span>📬 ${porLer} na caixa${urgentes ? ` · ${urgentes} urgente${urgentes > 1 ? "s" : ""}` : ""}</span>`);
+  $("agora").innerHTML = chips.join("");
+
+  /* Organograma */
+  const diego = porNome("Diego"), amigo = porNome("Amigo"), parceiro = porNome("Parceiro");
+  let org = "";
+  if (diego) org += `<div class="no chefe"><div class="nome">👑 ${esc(diego.nome)} · dono</div>
+    <div class="faz">aprova por projeto · diz “chega”</div></div><div class="tronco"></div>`;
+  org += `<div class="direcao">` +
+    [amigo, parceiro].filter(Boolean).map(f => caixaFuncionario(f, tarefas, fila)).join("") + `</div>`;
+  for (const g of GRUPOS) {
+    const membros = funcionarios.filter(f => f.tipo === g.tipo)
+      .sort((a, b) => (a.estado === b.estado ? a.nome.localeCompare(b.nome) : a.estado === "ativo" ? -1 : 1));
+    if (!membros.length) continue;
+    org += `<section class="grupo"><h3>${g.titulo}</h3><div class="grade">` +
+      membros.map(f => caixaFuncionario(f, tarefas, fila)).join("") + `</div></section>`;
+  }
+  $("org").innerHTML = org;
+
+  /* Cotas: mais gastas primeiro; percentagem nunca passa de 100 na barra */
+  $("cotas").innerHTML = [...quotas]
+    .map(q => ({ ...q, pct: q.total_allowed > 0 ? (Number(q.used) / Number(q.total_allowed)) * 100 : 0 }))
+    .sort((a, b) => b.pct - a.pct)
+    .map(q => {
+      const classe = q.pct >= 85 ? "alto" : q.pct >= 60 ? "medio" : "baixo";
+      return `<div class="cota"><div class="topo"><b>${esc(q.resource_id)}</b>
+        <span class="pct">${fmt(Math.round(q.pct))}%</span></div>
+        <div class="barra"><i class="${classe}" style="width:${Math.min(100, q.pct)}%"></i></div>
+        <small>${fmt(q.used)} de ${fmt(q.total_allowed)} · ${esc(quandoReset(q))}</small></div>`;
+    }).join("");
+
+  /* Projetos */
+  $("projetos").innerHTML = [...projetos]
+    .sort((a, b) => (a.prioridade ?? 99) - (b.prioridade ?? 99))
+    .map(p => {
+      const ts = tarefas.filter(t => t.projeto_id === p.id);
+      const n = e => ts.filter(t => t.estado === e).length;
+      return `<div class="proj"><div class="topo"><span class="nome">${esc(p.nome)}</span>
+        <span class="pill ${p.estado === "ativo" ? "ativo" : "espera"}">${p.estado === "ativo" ? "● ativo" : "em espera"}</span></div>
+        <div class="meta"><span>prioridade <span class="n">${esc(p.prioridade ?? "—")}</span></span>
+        ${p.dono ? `<span>dono <span class="n">${esc(p.dono)}</span></span>` : ""}
+        <span>▶ <span class="n">${n("em_curso")}</span></span>
+        <span>⏳ <span class="n">${n("pendente")}</span></span>
+        <span>⛔ <span class="n">${n("bloqueada")}</span></span>
+        <span>✔ <span class="n">${n("concluida")}</span></span></div></div>`;
+    }).join("");
+
+  /* Últimas ações */
+  $("acoes").innerHTML = registos.slice(0, 7).map(r =>
+    `<div class="acao"><span class="quem">${esc(r.funcionario)}</span>
+     <span class="oque">${esc(String(r.o_que_fez||"").replace(/\S*workspace\/\S+/g,""))}</span>
+     <span class="quando">${haQuanto(r.criado_em)}</span></div>`).join("")
+    || `<div class="acao"><span class="oque">sem registos ainda</span></div>`;
+
+  $("estado-live").textContent =
+    (DEMO ? "demonstração · " : "ao vivo · ") +
+    new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+}
+
+const DEMO_DADOS = {
+  funcionarios: [
+    { nome: "Diego", tipo: "direcao", estado: "ativo", funcao_curta: "Dono" },
+    { nome: "Amigo", tipo: "direcao", estado: "ativo", funcao_curta: "Gerente principal · fala com o Diego" },
+    { nome: "Parceiro", tipo: "direcao", estado: "ativo", funcao_curta: "Subgerente · o dia a dia" },
+    { nome: "Groq", tipo: "conselho", estado: "ativo", funcao_curta: "Velocidade e código" },
+    { nome: "Gemini", tipo: "conselho", estado: "ativo", funcao_curta: "Crítica e factos" },
+    { nome: "OpenRouter", tipo: "conselho", estado: "ativo", funcao_curta: "Variedade de modelos" },
+    { nome: "VM Amazon amigo-vm", tipo: "processamento", estado: "ativo", funcao_curta: "Estagiário na VM" },
+    { nome: "Kaggle", tipo: "processamento", estado: "ativo", funcao_curta: "GPU e contas pesadas" },
+    { nome: "Supabase", tipo: "servico", estado: "ativo", funcao_curta: "Base partilhada" },
+    { nome: "Tavily", tipo: "servico", estado: "ativo", funcao_curta: "Pesquisa web" },
+    { nome: "Cohere", tipo: "servico", estado: "banco", funcao_curta: "Embeddings" },
+  ],
+  projetos: [
+    { id: "1", nome: "Summoners War", estado: "ativo", prioridade: 1, dono: "Parceiro" },
+    { id: "2", nome: "Espaço da Empresa", estado: "ativo", prioridade: 5, dono: "Parceiro" },
+  ],
+  tarefas: [
+    { projeto_id: "2", titulo: "Interface visual + organograma vivo", estado: "em_curso", dono: "Parceiro", cadeado_por: "Parceiro" },
+    { projeto_id: "1", titulo: "Validação manual do Diego", estado: "bloqueada", dono: null, cadeado_por: null },
+  ],
+  quotas: [
+    { resource_id: "parceiro", used: 3, total_allowed: 100, reset_cycle: "weekly", reset_at: new Date(Date.now() + 864e5).toISOString() },
+    { resource_id: "openrouter", used: 13, total_allowed: 50, reset_cycle: "daily", reset_at: new Date(Date.now() + 36e5).toISOString() },
+    { resource_id: "deepgram", used: 0, total_allowed: 200, reset_cycle: "never", reset_at: null },
+  ],
+  registos: [{ funcionario: "Parceiro", o_que_fez: "Demonstração do espaço (dados fictícios)", criado_em: new Date().toISOString() }],
+  fila: [{ de: "amigo", para: "parceiro", urgente: true, processado_em: null, criado_em: new Date().toISOString() }],
+};
+
+async function carregar() {
+  if (DEMO) { desenhar(DEMO_DADOS); return; }
+  if (!SUPABASE_READ_KEY || SUPABASE_READ_KEY === "PREENCHER_NA_MONTAGEM") {
+    $("estado-live").textContent = "por montar";
+    $("aviso").innerHTML = `<div class="aviso">Falta montar: correr <b>montar.sql</b> na base e preencher a chave de leitura no código (ver README). Para ver o desenho já: abrir com <b>?demo=1</b>.</div>`;
+    return;
+  }
+  try {
+    const [funcionarios, projetos, tarefas, quotas, registos, fila] = await Promise.all([
+      ler("espaco_funcionarios", "select=nome,tipo,estado,funcao_curta&order=nome.asc"),
+      ler("espaco_projetos", "select=id,nome,estado,prioridade,dono&order=prioridade.asc"),
+      ler("espaco_tarefas", "select=projeto_id,titulo,estado,dono,cadeado_por,prioridade"),
+      ler("espaco_quotas", "select=resource_id,used,total_allowed,reset_cycle,reset_at"),
+      ler("espaco_registos", "select=funcionario,o_que_fez,criado_em&order=criado_em.desc&limit=7"),
+      ler("espaco_fila", "select=de,para,urgente,criado_em,processado_em&order=criado_em.desc&limit=100"),
+    ]);
+    $("aviso").innerHTML = "";
+    desenhar({ funcionarios, projetos, tarefas, quotas, registos, fila });
+  } catch (e) {
+    $("estado-live").innerHTML = `<span class="erro">sem ligação à base</span>`;
+    $("aviso").innerHTML = `<div class="aviso">Não consegui ler a base (${esc(e.message)}). Confirmar se <b>montar.sql</b> já correu e se a chave de leitura está preenchida.</div>`;
+  }
+}
+$("atualizar").addEventListener("click", carregar);
+carregar();
+setInterval(carregar, 60000);
+</script>
+</body>
+</html>
